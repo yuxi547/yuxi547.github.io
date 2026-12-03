@@ -81,6 +81,7 @@ body[data-page=rsi] .rsi-article :is(h3,.cards h4) {
  line-height:1.45; letter-spacing:0; text-transform:none; text-wrap:balance;
 }
 body[data-page=rsi] .rsi-article h3 {margin-top:48px; margin-bottom:16px; padding-top:24px}
+html[lang=en] body[data-page=rsi] .rsi-article :is(h3,.cards h4){font-family:Poppins,Noto,sans-serif;text-wrap:pretty}
 body[data-page=rsi] .rsi-article :is(p,li,.aside,.cards p,.facts,.lb td) {
  font-size:var(--rsi-body); line-height:var(--rsi-leading); letter-spacing:0;
 }
