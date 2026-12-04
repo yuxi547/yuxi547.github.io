@@ -621,9 +621,12 @@ html[lang=en] .box-release-article h3{font-family:Poppins,Noto,sans-serif;font-w
 @media(max-width:600px){
  html[lang=en] .subhero:is(.contact-hero,.careers-hero,.news-heading) h1{font-size:clamp(1.5rem,6.2vw,2rem)}
 }
-
-/* ICP registration: centered below the shared footer in both languages. */
-footer .footer-filing{display:flex;justify-content:center;margin-top:12px;text-align:center;font-family:var(--body);font-size:14px;line-height:1.6;color:var(--muted)}
-footer .footer-filing a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 4px;color:inherit;white-space:nowrap;text-decoration:none}
-footer .footer-filing a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+/* Shared copyright and blue ICP link, aligned to the footer's left edge. */
+footer .footer-legal{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;min-width:0;font-family:var(--body);font-size:14px;line-height:1.6;text-align:left;color:var(--muted)}
+footer .footer-legal small{font-size:inherit;line-height:inherit;flex-basis:auto}
+footer .footer-filing{display:inline-flex;align-items:center;gap:12px}
+footer .footer-filing::before{content:"|";color:var(--muted)}
+footer .footer-filing a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;color:var(--blue);white-space:nowrap;text-decoration:none}
+footer .footer-filing a:hover{text-decoration:underline;text-underline-offset:3px}
 footer .footer-filing a:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+@media(max-width:600px){footer .footer-legal{flex-direction:column;align-items:flex-start}footer .footer-filing::before{content:none}}
