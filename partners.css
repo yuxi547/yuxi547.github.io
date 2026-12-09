@@ -1,0 +1,28 @@
+/* Homepage partner strip: original marks, quiet surfaces, one continuous row. */
+.home-partners{padding:72px 0 64px;background:var(--panel);overflow:hidden}
+.partners-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 6.2% 32px}
+.partners-heading h2{margin:0;font-size:clamp(28px,3vw,40px);line-height:1.3}
+.partners-toggle{display:inline-flex;align-items:center;gap:9px;flex-shrink:0;min-height:44px;padding:10px 14px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:14px;line-height:1.4}
+.partners-toggle:hover{color:var(--blue);border-color:var(--blue)}
+.partners-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.partners-toggle .play-icon{display:none}
+.partners-toggle[aria-pressed=true] .pause-icon{display:none}
+.partners-toggle[aria-pressed=true] .play-icon{display:block}
+.partners-viewport{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;outline-offset:-3px;padding:0 6.2%;touch-action:pan-x pan-y}
+.partners-viewport:focus-visible{outline:2px solid var(--blue)}
+.partners-track{display:flex;gap:16px;width:max-content}
+.partners-list{display:flex;gap:16px;list-style:none;padding:0;margin:0;flex-shrink:0}
+.partner-card{position:relative;width:252px;height:208px;padding:24px 20px 20px;background:var(--bg);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.partner-mark{height:78px;width:100%;display:flex;align-items:center;justify-content:center}
+.partner-mark img{display:block;width:auto;height:auto;max-width:100%;max-height:78px;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply}
+.partner-mark img.partner-white{filter:brightness(0)}
+.partner-name{font-family:var(--body);font-size:14px;line-height:1.55;color:var(--muted);text-wrap:balance}
+.partner-name-text{font-family:var(--body);font-size:23px;line-height:1.4;color:var(--fg);font-weight:500;text-wrap:balance}
+body[data-lang=en] .partner-name-text{font-size:21px}
+body.partners-in-view .stage-pagination{opacity:0;pointer-events:none}
+@media(max-width:850px){.home-partners{padding:56px 0 44px}.partners-heading{margin:0 6.2% 24px}.partner-card{width:230px;height:200px}.partner-mark{height:68px}.partner-mark img{max-height:68px}}
+@media(max-width:480px){.home-partners{padding:44px 0 36px}.partners-heading{gap:16px}.partners-heading h2{font-size:28px}.partners-toggle{padding:10px 12px}.partners-track,.partners-list{gap:12px}.partner-card{width:218px;height:200px;padding:22px 18px 18px;gap:16px}.partner-mark{height:64px}.partner-mark img{max-height:64px}}
+@media(prefers-reduced-motion:reduce){.partners-toggle{display:none}.partners-list[aria-hidden=true]{display:none}}
+
+.partners-viewport::-webkit-scrollbar{display:none}
+.partner-text-only .partner-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
