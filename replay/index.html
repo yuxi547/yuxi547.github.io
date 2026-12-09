@@ -192,7 +192,7 @@ kbd{padding:1px 5px;border:1px solid var(--rule);border-radius:4px;background:va
 }
 
 </style>
-<script src="episodes/index.js"></script>
+<script src="https://maoningge.github.io/hyperbrain-rsi-preview/sample/episodes/index.js"></script>
 <script>
 // ?ep=<task>/ep<layout>; without it, build_tower (or the first task that has an episode).
 const GROUPS = window.TASKS, ALL = GROUPS.flatMap(g => g.tasks), has = t => (t.success ?? t.fail) != null, first = ALL.find(t => t.task === 'build_tower' && has(t)) || ALL.find(has);
@@ -200,7 +200,7 @@ const GROUPS = window.TASKS, ALL = GROUPS.flatMap(g => g.tasks), has = t => (t.s
 const QS = new URLSearchParams(location.search), KEEP = QS.has('embed') ? `&embed=${QS.get('embed')}` : '';
 if (KEEP) document.documentElement.className = 'embed ' + QS.get('embed');
 const q = QS.get('ep'), EP = /^\w+\/ep\d+$/.test(q || '') ? q : `${first.task}/ep${first.success ?? first.fail}`;
-document.write(`<script src="episodes/${EP.split('/')[0]}/prompt.js"><\/script><script src="episodes/${EP}.js"><\/script>`);
+document.write(`<script src="https://maoningge.github.io/hyperbrain-rsi-preview/sample/episodes/${EP.split('/')[0]}/prompt.js"><\/script><script src="https://maoningge.github.io/hyperbrain-rsi-preview/sample/episodes/${EP}.js"><\/script>`);
 </script>
 </head>
 <body>
@@ -265,7 +265,7 @@ $('index').onclick = e => { const b = e.target.closest('button'), t = b && +b.da
 function leave(el, search){
   el.parentNode.querySelector('.on')?.classList.remove('on'); el.classList.add('on');
   const q = new URLSearchParams(search).get('ep');
-  Promise.all([`episodes/${q.split('/')[0]}/prompt.js`, `episodes/${q}.js`].map(u => fetch(u).then(r => r.blob())))
+  Promise.all([`episodes/${q.split('/')[0]}/prompt.js`, `episodes/${q}.js`].map(u => fetch(new URL(u, "https://maoningge.github.io/hyperbrain-rsi-preview/sample/")).then(r => r.blob())))
     .catch(() => {}).then(() => location.search = search);
 }
 addEventListener('click', e => { const a = e.target.closest('a[href^="?ep="]'); if (a) { e.preventDefault(); leave(a, a.getAttribute('href')); } }, true);
@@ -446,7 +446,7 @@ if (QS.has('play')) v.play().catch(() => {});
 // The article sizes the frame from this.
 if (KEEP && parent !== window) {
  const wrap = document.querySelector('.wrap');
- const reportHeight = () => parent.postMessage({replay: EP, height: Math.ceil(wrap.getBoundingClientRect().height)}, '*');
+ const reportHeight = () => parent.postMessage({type: 'hyperplane-replay-height', replay: EP, height: Math.ceil(wrap.getBoundingClientRect().height)}, '*');
  new ResizeObserver(reportHeight).observe(wrap);
  addEventListener('load', reportHeight);
  reportHeight();

@@ -53,7 +53,10 @@ if(form){
   if(updateURL){const url=new URL(location.href);for(const [key,value] of [['q',query.value],['team',team.value],['type',type.value]]){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)}history.replaceState(null,'',url);languageURL()}
  }
  query.addEventListener('input',()=>filter());team.addEventListener('change',()=>filter());type.addEventListener('change',()=>filter());
- form.addEventListener('reset',()=>setTimeout(()=>filter(),0));document.querySelector('#reset-jobs').onclick=()=>{form.reset();query.focus()};filter(false);
+ // Search controls only filter existing DOM nodes; no form submission or server request.
+ function resetFilters(){query.value='';team.value='';type.value='';filter();query.focus()}
+ form.querySelector('[data-reset-jobs]').addEventListener('click',resetFilters);
+ document.querySelector('#reset-jobs').addEventListener('click',resetFilters);filter(false);
  function revealHash(){const target=document.getElementById(location.hash.slice(1));if(target?.classList.contains('job')){if(target.hidden){query.value='';team.value='';type.value='';filter()}target.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))}}
  revealHash();window.addEventListener('hashchange',revealHash);
  items.forEach(item=>item.addEventListener('toggle',()=>{if(item.open){const url=new URL(location.href);url.hash=item.id;history.replaceState(null,'',url);languageURL()}else if(location.hash==='#'+item.id){history.replaceState(null,'',location.pathname+location.search);languageURL()}}));
