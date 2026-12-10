@@ -19,7 +19,7 @@
  function allowed(){return visible&&!document.hidden&&!paused&&!hovered&&!reduced.matches;}
  function step(now){
   frame=0;if(!allowed())return;
-  if(last&&cycle>0){position+=(Math.min(now-last,50)/1000)*24;if(position>=cycle)position-=cycle;viewport.scrollLeft=position;}
+  if(last&&cycle>0){position+=(Math.min(now-last,50)/1000)*30;if(position>=cycle)position-=cycle;viewport.scrollLeft=position;}
   last=now;frame=requestAnimationFrame(step);
  }
  function sync(){stop();position=viewport.scrollLeft;if(allowed())frame=requestAnimationFrame(step);}
