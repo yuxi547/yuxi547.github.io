@@ -14,3 +14,6 @@ body.partners-in-view .stage-pagination{opacity:0;pointer-events:none}
 @media(max-width:850px){.home-partners{padding:64px 0}.partners-heading{margin-bottom:32px}.partner-card{width:280px;height:180px}}
 @media(max-width:480px){.home-partners{padding:48px 0}.partners-heading{margin-bottom:28px}.partners-heading h2{font-size:38px}.partners-track,.partners-list{gap:16px}.partner-card{width:270px;height:172px;padding:26px 22px}.partner-mark img{max-height:100px}}
 @media(prefers-reduced-motion:reduce){.partners-list[aria-hidden=true]{display:none}}
+
+/* Account for the supplied logo’s built-in white clear space without altering the artwork. */
+.partner-mark img.partner-juen{transform:scale(1.24)}
