@@ -124,16 +124,16 @@ footer{background:#f6f7f8}
 .news-story:hover h2{color:var(--blue)}
 .news-article{max-width:940px;margin:0 auto;padding:54px 32px 90px}
 .news-back{display:inline-flex;min-height:44px;align-items:center;color:var(--blue);font-size:14px}
-.news-article>h1{font-size:clamp(28px,3.2vw,44px);line-height:1.5;margin:26px 0 22px;text-wrap:pretty}
+
 .news-meta{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:44px}
 .news-body p{max-width:none;font-size:17px;line-height:2;margin:0 0 28px;text-wrap:pretty}
-.news-body figure{margin:36px 0 44px}
+.news-body figure{margin:var(--news-figure) 0}
 .news-body figure img{display:block;width:100%;height:auto;border-radius:16px}
 .news-body figcaption{font-size:13px;line-height:1.8;color:var(--muted);margin-top:14px}
 .news-about{border-top:1px solid var(--line);margin-top:44px;padding-top:32px}
-.news-about h2{font-size:25px;line-height:1.5;margin-bottom:24px}
+
 @media(max-width:850px){.news-story{grid-template-columns:1fr;gap:24px}.news-list{padding:0 24px 64px}.news-article{padding:32px 24px 64px}.home-intro h1.home-statement{font-size:34px}.news-story h2{margin:12px 0 18px}}
-@media(max-width:480px){.news-article{padding:24px 20px 48px}.news-list{padding:0 20px 48px}.news-body p{font-size:16px;line-height:1.95}.news-meta{margin-bottom:30px;gap:12px}.news-article>h1{font-size:28px}.home-intro h1.home-statement{font-size:29px}.home-intro .home-sub{font-size:16px}.cover-detail{font-size:10px;line-height:1.7}}
+@media(max-width:480px){.news-article{padding:24px 20px 48px}.news-list{padding:0 20px 48px}.news-body p{font-size:16px;line-height:1.95}.news-meta{margin-bottom:30px;gap:12px}.home-intro h1.home-statement{font-size:29px}.home-intro .home-sub{font-size:16px}.cover-detail{font-size:10px;line-height:1.7}}
 .news-list{padding-top:40px}
 .news-about .keep-phrase{white-space:normal}
 footer .logo img{mix-blend-mode:multiply}
@@ -178,7 +178,7 @@ footer .logo img{mix-blend-mode:multiply}
  .product-menu summary{min-height:48px}
  .product-dropdown>a,.product-dropdown>span{min-height:48px}
  .news-story h2{line-height:1.5}
- .news-article>h1{font-size:clamp(25px,6.5vw,30px);line-height:1.45}
+
 }
 @media(max-width:380px){
  .product-looks{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -440,8 +440,29 @@ body[data-page=home] .box-stage h1{font-size:clamp(40px,4.7vw,72px)}
 .box-release-article .stats strong{font-family:Poppins,sans-serif;font-weight:400;font-style:normal;font-synthesis:none}
 
 /* Full RSI news article uses the shared news typography and fluid media. */
-.news-body h2{font-size:clamp(24px,3vw,32px);line-height:1.5;margin:48px 0 24px}.news-body h3{font-family:var(--heading);font-size:clamp(21px,2.5vw,27px);font-weight:400;line-height:1.6;letter-spacing:-.02em;margin:36px 0 20px}
-.news-chapter-heading + h3{margin-top:0}.news-body h4{font-size:19px;line-height:1.6;margin:28px 0 14px}.news-body iframe{max-width:100%;border-radius:16px}.news-body a{overflow-wrap:anywhere}
+
+/* Keep the additional Poppins weights local to article headings. */
+@font-face{font-family:NewsPoppins;src:url('/assets/Poppins-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:NewsPoppins;src:url('/assets/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+.news-article{--news-title:clamp(36px,3.2vw,42px);--news-section:30px;--news-sub:25px;--news-minor:19px;--news-figure:32px}
+html[lang=en] .news-article{--news-title:clamp(36px,2.85vw,42px)}
+@media(max-width:850px){
+ .news-article,html[lang=en] .news-article{--news-title:clamp(26px,4.2vw,34px);--news-section:clamp(22px,3.4vw,28px);--news-sub:clamp(20px,2.9vw,24px)}
+}
+@media(max-width:480px){
+ .news-article,html[lang=en] .news-article{--news-title:clamp(24px,6.2vw,26px);--news-section:22px;--news-sub:20px;--news-minor:18px;--news-figure:28px}
+ html[lang=en] .news-article{--news-title:24px}
+}
+.news-article>h1{font-size:var(--news-title);line-height:1.45;margin:26px 0 22px;text-wrap:pretty}
+.news-body h2{font-size:var(--news-section);line-height:1.5;margin:48px 0 24px}
+.news-body h3{font-family:var(--heading);font-size:var(--news-sub);font-weight:400;line-height:1.6;letter-spacing:-.02em;margin:36px 0 20px}
+.news-body h4{font-family:NewsPoppins,var(--body);font-size:var(--news-minor);font-weight:600;line-height:1.6;margin:28px 0 16px}
+html[lang=en] .news-article :is(h1,h2,h3,h4){font-family:NewsPoppins,var(--body);font-weight:500;letter-spacing:-.015em;line-height:1.4;text-wrap:pretty}
+html[lang=en] .news-article :is(h1,h2){font-weight:600}
+@media(max-width:480px){
+ .news-article>h1{line-height:1.4}
+ .news-body :is(h2,h3){line-height:1.45;text-wrap:pretty}
+}.news-body iframe{max-width:100%;border-radius:16px}.news-body a{overflow-wrap:anywhere}
 
 /* RSI news: shared reading layout, with semantic groups for supporting content. */
 .news-story{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -453,10 +474,10 @@ body[data-page=home] .box-stage h1{font-size:clamp(40px,4.7vw,72px)}
 .news-article--rsi .news-methods{margin:28px 0 32px;padding:24px;background:var(--soft,#f2f2f2);border-radius:16px}
 .news-article--rsi .news-method{padding:0;margin:0;border:0;min-width:0}
 .news-article--rsi .news-method+.news-method{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
-.news-article--rsi .news-method h4{margin:0 0 8px;font-size:19px;line-height:1.6}
-.news-article--rsi .news-method p{margin:0;font-size:17px;line-height:1.85}
-.news-article--rsi .news-method .news-method-summary{margin-bottom:8px;color:var(--fg)}
-.news-article--rsi .news-body figure{margin:32px 0}
+.news-article--rsi .news-method h4{margin:0 0 8px}
+.news-article--rsi .news-method p{margin:0}
+.news-article--rsi .news-method .news-method-summary{margin-bottom:8px}
+
 .news-article--rsi .news-body figure>img,.news-article--rsi .news-body video{display:block;width:100%;height:auto;object-fit:contain;border-radius:16px}
 .news-article--rsi .news-body video{background:#111;color:#fff;aspect-ratio:1256/1080}
 .news-article--rsi .news-body figcaption{display:grid;gap:4px;text-align:center;font-family:Poppins,Noto,sans-serif;font-size:14px;line-height:1.7;color:var(--muted);margin:12px 0 0}
@@ -468,7 +489,7 @@ body[data-page=home] .box-stage h1{font-size:clamp(40px,4.7vw,72px)}
 .news-article--rsi .news-report-link a:hover{color:#124ab0;text-decoration-thickness:2px}
 .news-article--rsi .news-body a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 @media(max-width:850px){.news-story{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.news-article--rsi .news-chapter-heading{margin-top:36px;gap:8px}.news-article--rsi .news-methods{padding:20px}.news-article--rsi .news-method p{font-size:16px}.news-article--rsi .news-body h4{font-size:18px}.news-article--rsi .news-body figure{margin:28px 0}.news-article--rsi .news-body figcaption{font-size:14px}}
+@media(max-width:480px){.news-article--rsi .news-chapter-heading{margin-top:36px;gap:8px}.news-article--rsi .news-methods{padding:20px}.news-article--rsi .news-body figcaption{font-size:14px}}
 
 .news-article--rsi .news-body video>a{display:inline-block;padding:16px;color:#fff;text-decoration:underline}
 
@@ -500,11 +521,11 @@ body[data-page=home] .box-stage h1{font-size:clamp(40px,4.7vw,72px)}
  .rsi-stage{padding:48px 24px 32px;gap:24px;min-height:0}
  .rsi-stage h2.stage-product-name{font-size:clamp(29px,7.6vw,36px)}
  .product-stage .stage-copy>h2:not(.stage-product-name),.product-stage .stage-copy>h3{font-size:clamp(20px,5.2vw,23px);max-width:none}
- .news-article>h1{font-size:clamp(23px,5.9vw,28px);line-height:1.4;text-wrap:pretty}
- html[lang=en] .news-article>h1{font-size:clamp(22px,5.6vw,26px);line-height:1.35;letter-spacing:-.02em}
- .news-body h2,.product-copy h2{font-size:clamp(22px,5.6vw,26px);line-height:1.45;text-wrap:pretty}
- html[lang=en] .news-body h2,html[lang=en] .product-copy h2{font-size:23px;line-height:1.4}
- .news-body h3,.product-copy h3{font-size:21px;line-height:1.45;text-wrap:pretty}
+
+
+ .product-copy h2{font-size:clamp(22px,5.6vw,26px);line-height:1.45;text-wrap:pretty}
+ html[lang=en] .product-copy h2{font-size:23px;line-height:1.4}
+ .product-copy h3{font-size:21px;line-height:1.45;text-wrap:pretty}
 }
 /* Product metrics: aligned labels, values, units and explanatory notes. */
 .box-release-article .stats{gap:24px;padding:24px;margin:32px 0}
@@ -531,13 +552,13 @@ html[lang="zh-CN"] .careers-hero h1 .brand-latin{font-family:Ding,Noto,sans-seri
 html[lang=en] .news-body p,html[lang=en] .news-about p,html[lang=en] .product-copy p,html[lang=en] .box-release-article p{text-align:left;text-align-last:auto;hyphens:none}
 .news-body p,.news-about p{font-family:Poppins,Noto,sans-serif;font-weight:400;font-style:normal;font-size:17px;line-height:2;letter-spacing:normal;word-spacing:normal;text-wrap:wrap}
 .news-about p{max-width:none;margin:0 0 28px;text-align:justify;text-align-last:start}
-html[lang=en] .news-story h2,html[lang=en] .news-article>h1{font-family:Poppins,Noto,sans-serif;font-weight:400;font-style:normal;letter-spacing:-.015em;line-height:1.4;text-wrap:pretty;word-break:normal;overflow-wrap:normal;hyphens:none}
+html[lang=en] .news-story h2{font-family:Poppins,Noto,sans-serif;font-weight:400;font-style:normal;letter-spacing:-.015em;line-height:1.4;text-wrap:pretty;word-break:normal;overflow-wrap:normal;hyphens:none}
 html[lang=en] .news-story h2{font-size:clamp(22px,1.8vw,28px)}
-html[lang=en] .news-article>h1{font-size:clamp(26px,2.5vw,34px)}
+
 @media(max-width:480px){
  .news-body p,.news-about p{font-size:16px;line-height:1.95}
  html[lang=en] .news-story h2{font-size:21px;line-height:1.4}
- html[lang=en] .news-article>h1{font-size:24px;line-height:1.4}
+
 }
 /* Show the original landscape composition without zooming or cropping. */
 @media(min-width:851px){.rsi-landscape img{object-fit:contain;object-position:center;width:100%;height:100%;max-width:100%;margin:0}}
