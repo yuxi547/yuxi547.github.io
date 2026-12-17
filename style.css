@@ -129,6 +129,7 @@ footer{background:#f6f7f8}
 .news-body p{max-width:none;font-size:17px;line-height:2;margin:0 0 28px;text-wrap:pretty}
 .news-body figure{margin:var(--news-figure) 0}
 .news-body figure img{display:block;width:100%;height:auto;border-radius:16px}
+.news-body figure img.news-diagram{border-radius:0}
 .news-body figcaption{font-size:13px;line-height:1.8;color:var(--muted);margin-top:14px}
 .news-about{border-top:1px solid var(--line);margin-top:44px;padding-top:32px}
 
