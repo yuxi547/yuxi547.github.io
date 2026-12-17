@@ -15,6 +15,7 @@
 @font-face{font-family:Poppins;src:url(../fonts/poppins-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:Newsreader;src:url(../fonts/newsreader-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 :root{
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
   --paper:#fff; --card:#fff; --tint:#f7f7f7; --ink:#17191d; --body:#2a2e36; --note:#23406f; --mute:#70757f; --faint:#c4c4c4;
   --rule:#e5e5e5; --chip:#f2f2f2; --accent:#1a67f7; --tool:#6a4bbf; --ok:#1f8a55; --bad:#c7392d;
   --sans:Poppins,-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
@@ -142,7 +143,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #rate{flex:none;width:54px}
 #rate:hover{border-color:var(--mute)}
 #clock{flex:none;min-width:96px;text-align:right;font:12px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--mute)}
-.track{flex:1;min-width:0;display:flex;gap:3px}
+.track{flex:1;min-width:0;display:flex;gap:3px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
 .deck .seg{position:relative;flex:1 1 30px;min-width:30px;overflow:hidden;border-color:transparent;border-radius:6px;background:var(--chip);color:var(--mute)}
 .seg u{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(26,103,247,.16);pointer-events:none}
 .seg span{position:relative}
@@ -170,11 +171,15 @@ kbd{padding:1px 5px;border:1px solid var(--rule);border-radius:4px;background:va
   .wrap{padding:28px 14px 48px}
   h1{font-size:26px}
   .instr{font-size:19px}
-  .stage{grid-template-columns:1fr}
+  /* Long episodes must not expand the video or code column beyond the iframe. */
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .stage > *{min-width:0}
+  .verdict a,.deck button{touch-action:manipulation}
+  .seen{max-height:calc(100% - 60px);overflow:auto;overflow-wrap:anywhere}
   .deck{order:2;flex-wrap:wrap}
   .track{order:-1;flex-basis:100%}
   #clock{margin-left:auto}
-  .side{order:3;height:54vh;border-left:0;border-top:1px solid var(--rule)}
+  .side{order:3;border-left:0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
   .keys{display:none}
 }
 
@@ -185,10 +190,17 @@ kbd{padding:1px 5px;border:1px solid var(--rule);border-radius:4px;background:va
 @media(max-width:860px){
  .groups{column-gap:18px;row-gap:12px}
  .groups button{padding-bottom:8px}
- .side{height:auto;min-height:0}
+ .side{min-height:0}
  .step{position:relative;inset:auto}
  .step pre{flex:none;max-height:360px;overflow:auto}
  .step .why,.step .prompt{flex:none;max-height:480px;overflow:auto}
+}
+@media(max-width:600px){
+ .track .seg:not(.tail){flex:0 0 30px;min-width:30px;border-radius:6px;font-size:12px;font-weight:600}
+ .view{gap:12px}
+ .step header{padding:16px 14px 0}
+ .uses li{flex-wrap:wrap;gap:5px 10px}
+ .uses code{max-width:100%}
 }
 
 </style>
@@ -197,7 +209,7 @@ kbd{padding:1px 5px;border:1px solid var(--rule);border-radius:4px;background:va
 // ?ep=<task>/ep<layout>; without it, build_tower (or the first task that has an episode).
 const GROUPS = window.TASKS, ALL = GROUPS.flatMap(g => g.tasks), has = t => (t.success ?? t.fail) != null, first = ALL.find(t => t.task === 'build_tower' && has(t)) || ALL.find(has);
 // ?embed: shown inside the article (no page margins; =bare also hides the task index), links keep it. ?play: start playing.
-const QS = new URLSearchParams(location.search), KEEP = QS.has('embed') ? `&embed=${QS.get('embed')}` : '';
+const QS = new URLSearchParams(location.search), KEEP = QS.has('embed') ? `&embed=${QS.get('embed') === 'bare' ? 'bare' : '1'}&v=20261217-fit` : '';
 if (KEEP) document.documentElement.className = 'embed ' + QS.get('embed');
 const q = QS.get('ep'), EP = /^\w+\/ep\d+$/.test(q || '') ? q : `${first.task}/ep${first.success ?? first.fail}`;
 document.write(`<script src="https://maoningge.github.io/hyperbrain-rsi-preview/sample/episodes/${EP.split('/')[0]}/prompt.js"><\/script><script src="https://maoningge.github.io/hyperbrain-rsi-preview/sample/episodes/${EP}.js"><\/script>`);
@@ -459,6 +471,13 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') go(active - 1);
 });
 const clamp = x => Math.max(0, Math.min(1, x));
+// Reveal the current step inside the timeline without moving the article.
+function revealStep(seg){
+  if (track.scrollWidth <= track.clientWidth) return;
+  const bounds = track.getBoundingClientRect(), item = seg.getBoundingClientRect();
+  if (item.left < bounds.left) track.scrollLeft += item.left - bounds.left;
+  else if (item.right > bounds.right) track.scrollLeft += item.right - bounds.right;
+}
 function frame(){
   const t = v.currentTime, now = performance.now(), over = hold && now >= hold.until;
   if (over) { cursor = hold.i; hold = null; }
@@ -473,6 +492,7 @@ function frame(){
     active = a; steps[a].pre.scrollTop = steps[a].why.scrollTop = 0;
     const y = py; steps[a].el.appendChild(sys); py = y;
     steps.forEach((s, i) => { s.el.classList.toggle('on', i === a); s.seg.classList.toggle('on', i === a); });
+    revealStep(steps[a].seg);
     place();
     show(steps[a].t1 === steps[a].t0 && (ep.steps[a].sees || []).length ? 0 : -1);
   }
@@ -485,7 +505,10 @@ function frame(){
   requestAnimationFrame(frame);
 }
 frame();
-const fit = () => steps.forEach(s => s.seg.classList.toggle('tiny', s.seg.offsetWidth < 19));
+const fit = () => {
+  steps.forEach(s => s.seg.classList.toggle('tiny', s.seg.offsetWidth < 19));
+  if (active >= 0) revealStep(steps[active].seg);
+};
 fit(); addEventListener('resize', fit);
 const view = location.hash.match(/view=(reasoning|prompt)/); if (view) { $('steps').dataset.view = view[1] === 'prompt' ? 'prompt' : 'why'; place(); }
 const m = location.hash.match(/step=(\d+)/);
