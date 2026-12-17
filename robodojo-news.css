@@ -1,0 +1,11 @@
+/* Match the article typography while keeping the original 4:3 demonstrations. */
+.news-article--rsi .news-body video { aspect-ratio: 4 / 3; }
+.task-single { max-width: 640px; margin-inline: auto; }
+.task-comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: 16px 0 32px; }
+.news-article--rsi .news-body .task-comparison figure { margin: 0; }
+.news-body figure a { display: block; cursor: zoom-in; }
+.news-body .news-contacts { text-align: left; }
+.news-contacts a { color: var(--blue); }
+@media (max-width: 640px) {
+ .task-comparison { grid-template-columns: 1fr; gap: 20px; }
+}
