@@ -250,13 +250,62 @@ function hl(line){
 }
 const TOOLS = ep.tools || {};
 const total = ep.total / ep.fps, n = ep.steps.length;
+// Display names from https://robodojo-benchmark.com/doc/sim-tasks/
+// Keep the original IDs (including _random) for episode selection and media URLs.
+const TASK_LABELS = {
+  "arrange_largest_number": "Arrange Largest Number",
+  "fold_clothes": "Fold Clothes",
+  "hang_mugs": "Hang Mugs",
+  "make_toast": "Make Toast",
+  "pack_objects_into_box": "Pack Objects Into Box",
+  "pour_liquid_into_cup": "Pour Liquid Into Cup",
+  "push_T": "Push T",
+  "sort_nesting_dolls_by_size": "Sort Nesting Dolls By Size",
+  "stack_blocks": "Stack Blocks",
+  "stack_bowls": "Stack Bowls",
+  "store_laptop_and_headphones": "Store Laptop And Headphones",
+  "sweep_blocks": "Sweep Blocks",
+  "build_tower": "Build Tower",
+  "deposit_coin": "Deposit Coin",
+  "fasten_screws": "Fasten Screws",
+  "insert_key": "Insert Key",
+  "insert_tubes": "Insert Tubes",
+  "play_Xylophone": "Play Xylophone",
+  "plug_in_charger": "Plug In Charger",
+  "pour_balls_into_vase": "Pour Balls Into Vase",
+  "classify_objects": "Classify Objects",
+  "fill_egg_holder": "Fill Egg Holder",
+  "fill_pen_holder": "Fill Pen Holder",
+  "make_kong": "Make Kong",
+  "organize_table": "Organize Table",
+  "play_stacking_toy": "Play Stacking Toy",
+  "play_tic_tac_toe": "Play Tic-Tac-Toe",
+  "put_bottles_into_dustbin": "Put Bottles Into Dustbin",
+  "cover_blocks": "Cover Blocks",
+  "imitate_sorting_sequence": "Imitate Sorting Sequence",
+  "match_and_pick_from_conveyor": "Match And Pick From Conveyor",
+  "press_by_number": "Press By Number",
+  "swap_T": "Swap T",
+  "swap_blocks": "Swap Blocks",
+  "align_blocks": "Align Blocks",
+  "classify_objects_by_language": "Classify Objects By Language",
+  "general_pickup": "General Pickup",
+  "pick_from_conveyor_by_image": "Pick From Conveyor By Image",
+  "pour_by_language": "Pour By Language",
+  "solve_equation": "Solve Equation",
+  "stack_blocks_by_language": "Stack Blocks By Language",
+  "store_tools_in_toolbox": "Store Tools In Toolbox"
+};
+function taskLabel(id) {
+  return TASK_LABELS[id.replace(/_random$/, '')] ?? id;
+}
 // Task index: one tab per leaderboard category, one chip per task; a dot for each episode that is there.
 const here = ALL.find(t => t.task === ep.task), tab = GROUPS.findIndex(g => g.tasks.includes(here));
 function index(){
   $('index').innerHTML = `<div class="groups">${GROUPS.map((g, i) => `<button data-g="${i}"${i === tab ? ' class="on"' : ''}>${g.group}<small>${g.tasks.length}</small></button>`).join('')}` +
     '<span><i class="ok"></i>success<i class="bad"></i>failure</span></div>' +
     `<div class="tasks">${GROUPS[tab].tasks.map(t => { const l = t.success ?? t.fail;
-      return `<a${l == null ? '' : ` href="?ep=${t.task}/ep${l}${KEEP}"`}${t === here ? ' class="on"' : ''}>${t.task.replace(/_random$/, '')}${t.success != null ? '<i class="ok"></i>' : ''}${t.fail != null ? '<i class="bad"></i>' : ''}</a>`; }).join('')}</div>`;
+      return `<a${l == null ? '' : ` href="?ep=${t.task}/ep${l}${KEEP}"`}${t === here ? ' class="on"' : ''}>${taskLabel(t.task)}${t.success != null ? '<i class="ok"></i>' : ''}${t.fail != null ? '<i class="bad"></i>' : ''}</a>`; }).join('')}</div>`;
 }
 // A category tab opens that category's first episode, so the tab and the episode below it always agree.
 $('index').onclick = e => { const b = e.target.closest('button'), t = b && +b.dataset.g !== tab && GROUPS[+b.dataset.g].tasks.find(has);
@@ -275,7 +324,7 @@ $('legend').innerHTML = '<span><code class="r">robo.*</code>robot primitives</sp
   (Object.keys(TOOLS).length ? '<span><code class="t">task tool</code>from the task tool library</span>' : '');
 const sec = t => t.toFixed(1), pad = i => String(i).padStart(2, '0');
 
-$('task').textContent = ep.task;
+$('task').textContent = taskLabel(ep.task);
 $('cat').textContent = ep.category ? '/ ' + ep.category : '';
 $('instr').textContent = '“' + ep.instruction + '”';
 // The task's two episodes, one success and one failure where both exist; the one on screen is lit.

@@ -33,7 +33,7 @@
     <div class="steps">
       <p class="lab">The problem</p>
       <div>
-        <p>Vision-language-action policies (VLA) and world-action models (WAM) now do single short motions well. A long, compound task is still hard for them. Such a task asks for more than motion: watch a sorting sequence and repeat it from memory, solve an equation and place the answer, pick the object a sentence describes, play tic-tac-toe, check at the end that every condition holds.</p>
+        <p>Vision-language-action policies (VLA) and world-action models (WAM) now do single short motions well. A long, compound task is still hard for them. RoboDojo tasks require more than motion. In Imitate Sorting Sequence, the robot watches a sequence and repeats it from memory. In Solve Equation, it places the missing number or operator on the answer pad. In General Pickup, it picks up the object described in an instruction. In Play Tic-Tac-Toe, it takes turns with an opponent. At the end of each task, it must check that every condition holds.</p>
         <p>An end-to-end policy has to think and move in the same forward pass, many times a second. An early mistake carries through everything after it, and there is no point at which the policy stops to check.</p>
       </div>
       <p class="lab">The idea</p>
@@ -107,12 +107,12 @@
     </div>
     <div class="row">
       <div>
-        <p><mark><i>F</i> never changes, so any change in score comes from <i>H</i>.</mark> One task shows what that looks like. In <code>build_tower</code> the executor agent stands four pillars, lays boards across them and sets a roof on top.</p>
+        <p><mark><i>F</i> never changes, so any change in score comes from <i>H</i>.</mark> One task shows what that looks like. In Build Tower the executor agent stands four pillars, lays boards across them and sets a roof on top.</p>
         <p>Round 3 made the executor agent faster: both grippers opening and closing at once, full speed, and the cheaper of two equivalent wrist turns. It solved one layout that round 2 had lost and lost two others, so the rule dropped it. Reading its failures showed why the pillars fell: two open grippers coming down over them while the wrists were still turning swept them over. Round 4 kept the speed and added tools that place the boards and the roof. It solved all ten validation layouts.</p>
       </div>
       <figure style="margin:0">
         <div class="rounds" id="rounds"><div class=""><b>72</b><u style="height:165.6px"></u><span>Start</span></div><div class=""><b>77</b><u style="height:177.1px"></u><span>Round 1</span></div><div class=""><b>86</b><u style="height:197.79999999999998px"></u><span>Round 2</span></div><div class="no"><b>77</b><u style="height:177.1px"></u><span>Round 3 · dropped</span></div><div class=""><b>100</b><u style="height:229.99999999999997px"></u><span>Round 4</span></div><div class="test"><b>98.2</b><u style="height:225.85999999999999px"></u><span>Test</span></div></div>
-        <figcaption>build_tower, mean official score. Rounds: 10 validation layouts. Test: 50 layouts of a seed no round ever saw, 49 of them solved.</figcaption>
+        <figcaption>Build Tower, mean official score. Rounds: 10 validation layouts. Test: 50 layouts of a seed no round ever saw, 49 of them solved.</figcaption>
       </figure>
     </div>
     <div class="row">
@@ -124,7 +124,7 @@
 
     <h3 id="why-robodojo">1.3  Why RoboDojo</h3>
     <div class="prose">
-      <p>RoboDojo is where we test this first version. Its 42 simulation tasks cover precision, long-horizon, memory, open instructions and generalization, which are the long, compound tasks this section started from. Trained policies and agents are scored by the same script and ranked on one public leaderboard. And because it is a simulator, the next version can be run on exactly the same layouts, with separate seeds for developing and for reporting.</p>
+      <p>RoboDojo is where we test this first version. Its 42 simulation tasks cover Generalization, Precision, Long-Horizon, Memory and Open. Trained policies and agents are scored by the same script and ranked on one public leaderboard. And because it is a simulator, the next version can be run on exactly the same layouts, with separate seeds for developing and for reporting.</p>
     </div>
   </div>
 </section>
@@ -194,7 +194,7 @@
   <g class="st st-a-merge"><path class="r" d="M750 215V155"></path><text class="l ac" x="759" y="188">merge as <tspan class="mi">H</tspan><tspan class="mi ms" dy="4">n+1</tspan><tspan dy="-4"></tspan></text></g>
 
   <g class="st st-example"><rect class="env" x="668" y="356" width="567" height="296" rx="10"></rect><g class="st st-example"><rect class="lit" x="668" y="356" width="567" height="296" rx="10"></rect>
-  <text class="nt" x="684" y="387">Example: build_tower, round 1</text>
+  <text class="nt" x="684" y="387">Example: Build Tower, round 1</text>
   <clippath id="p-fail"><rect x="684" y="406" width="168" height="126" rx="6"></rect></clippath><image href="/assets/rsi-f1-fail.jpg" x="684" y="406" width="168" height="126" preserveaspectratio="xMidYMid slice" clip-path="url(#p-fail)"></image>
   <text class="s b" x="684" y="556">Before: a carry sweeps the</text><text class="s b" x="684" y="574">tower in 5 of 10 episodes.</text>
   <path class="a" d="M858 469H874"></path>
@@ -211,7 +211,7 @@
     <h3 id="m-programs">2.1  Programs, not actions</h3>
     <div class="prose">
       <p>The model never outputs an action. Each call writes a program that chains many motions, tests every result and stops at the first failure.</p>
-      <p>A model call takes seconds and a control step lasts 40 ms, so the model cannot be asked what to do at every step. In one stack_blocks episode the robot took 515 steps, and the model was called 6 times.</p>
+      <p>A model call takes seconds and a control step lasts 40 ms, so the model cannot be asked what to do at every step. In one Stack Blocks episode the robot took 515 steps, and the model was called 6 times.</p>
       <p>Every primitive returns whether it worked and an error code, so the next decision starts from what happened, not from what was planned. Looking and measuring use no environment steps, only motion does, so a program measures first and then chains the motions. And when an episode fails, there is a line where it failed.</p>
     </div>
 
@@ -243,7 +243,7 @@
         <tr><td data-l="Model">HyperBrain-RSI-Preview</td><td data-l="Type">Agent</td><td data-l="Average"><b>78.87</b><span>/ 73.50%</span></td><td data-l="Avg. (w/o Open)"><b>79.11</b><span>/ 73.56%</span></td><td data-l="Generalization"><b>51.18</b><span>/ 45.00%</span></td><td data-l="Precision"><b>91.08</b><span>/ 88.75%</span></td><td data-l="Long-Horizon"><b>78.01</b><span>/ 64.50%</span></td><td data-l="Memory"><b>96.17</b><span>/ 96.00%</span></td><td data-l="Open"><b>77.90</b><span>/ 73.25%</span></td></tr>
       </table>
     </div>
-    <p class="cap">Score / success rate, in the columns of the RoboDojo sim leaderboard. Generalization is the mean of the standard and random variants, and Average is the mean of the five dimensions. Generalization tasks run 25 layouts per configuration, the others 50. Runs completed before RoboDojo published its new Agent Track rules on November 14.</p>
+    <p class="cap">Score / success rate, using the RoboDojo simulation leaderboard columns in effect at the time of testing. Generalization is the mean of the scores for the Standard version and the Random version, and Average is the mean of the five dimensions. Generalization tasks run 25 layouts per configuration, the others 50. Runs completed before RoboDojo published its new Agent Track rules on November 14.</p>
     <div class="prose" style="margin-top:40px">
       <p>The executor agent is strongest where a task is mostly deciding (Memory, 96.17) or places rigid objects exactly (Precision, 91.08). 24 of the 54 configurations score 90 or more.</p>
       <p>It is weakest on the two Generalization groups, at 52.37 and 50.00. They hold most of the tasks with cloth, handovers and objects that slide when touched.</p>

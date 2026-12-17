@@ -110,12 +110,12 @@
     </div>
     <div class="row">
       <div>
-        <p><mark>由于 <i>F</i> 始终不变，得分的任何变化都只能来自 <i>H</i>。</mark>以 <code>build_tower</code> 任务为例：执行智能体需要先立起四根柱子，再在上面架设木板，最后放上屋顶。</p>
+        <p><mark>由于 <i>F</i> 始终不变，得分的任何变化都只能来自 <i>H</i>。</mark>以 Build Tower 任务为例：执行智能体需要先立起四根柱子，再在上面架设木板，最后放上屋顶。</p>
         <p>第 3 轮的修改让执行智能体变得更快：两个夹爪同时开合、全速运动，并在两种等效的手腕旋转方式中选择代价更小的一种。然而，这一版虽然完成了一个第 2 轮没有完成的场景，却在另外两个场景上失败了，因此按规则被舍弃。分析这一轮的失败记录后，我们找到了柱子倒塌的原因：两个张开的夹爪在手腕仍在旋转时从柱子上方落下，把柱子扫倒了。第 4 轮在保留速度的同时，增加了放置木板和屋顶的工具，最终完成了全部十个验证场景。</p>
       </div>
       <figure style="margin:0">
         <div class="rounds" id="rounds"><div class=""><b>72</b><u style="height:165.6px"></u><span>起始</span></div><div class=""><b>77</b><u style="height:177.1px"></u><span>第 1 轮</span></div><div class=""><b>86</b><u style="height:197.79999999999998px"></u><span>第 2 轮</span></div><div class="no"><b>77</b><u style="height:177.1px"></u><span>第 3 轮 · 未保留</span></div><div class=""><b>100</b><u style="height:229.99999999999997px"></u><span>第 4 轮</span></div><div class="test"><b>98.2</b><u style="height:225.85999999999999px"></u><span>测试</span></div></div>
-        <figcaption>build_tower 的官方平均得分。各轮：10 个验证场景。测试：一个任何一轮都未见过的种子，共 50 个场景，完成 49 个。</figcaption>
+        <figcaption>Build Tower 的官方平均得分。各轮：10 个验证场景。测试：一个任何一轮都未见过的种子，共 50 个场景，完成 49 个。</figcaption>
       </figure>
     </div>
     <div class="row">
@@ -197,7 +197,7 @@
   <g class="st st-a-merge"><path class="r" d="M750 215V155"></path><text class="l ac" x="759" y="188">合并为 <tspan class="mi">H</tspan><tspan class="mi ms" dy="4">n+1</tspan><tspan dy="-4"></tspan></text></g>
 
   <g class="st st-example"><rect class="env" x="668" y="356" width="567" height="296" rx="10"></rect><g class="st st-example"><rect class="lit" x="668" y="356" width="567" height="296" rx="10"></rect>
-  <text class="nt" x="684" y="387">示例：build_tower，第 1 轮</text>
+  <text class="nt" x="684" y="387">示例：Build Tower，第 1 轮</text>
   <clippath id="p-fail"><rect x="684" y="406" width="168" height="126" rx="6"></rect></clippath><image href="/assets/rsi-f1-fail.jpg" x="684" y="406" width="168" height="126" preserveaspectratio="xMidYMid slice" clip-path="url(#p-fail)"></image>
   <text class="s b" x="684" y="556">改之前：10 个回合里有 5 个</text><text class="s b" x="684" y="574">在搬运途中把塔扫倒。</text>
   <path class="a" d="M858 469H874"></path>
@@ -214,7 +214,7 @@
     <h3 id="m-programs">2.1  输出程序，而不是动作</h3>
     <div class="prose">
       <p>模型从不直接输出动作。每次调用时，它都会编写一段程序：程序把多个动作串联起来，逐一检查每个动作的结果，一旦失败就立即停止。</p>
-      <p>这样设计，首先是因为时间尺度不匹配：一次模型调用需要数秒，而一个控制步只有 40 ms，不可能每一步都询问模型。在一个 stack_blocks 回合中，机器人执行了 515 步，模型只被调用了 6 次。</p>
+      <p>这样设计，首先是因为时间尺度不匹配：一次模型调用需要数秒，而一个控制步只有 40 ms，不可能每一步都询问模型。在一个 Stack Blocks 回合中，机器人执行了 515 步，模型只被调用了 6 次。</p>
       <p>编写程序还有三点好处。第一，每个运动原语都会返回是否成功以及错误码，因此下一步决策依据的是实际发生的情况，而不是原先的计划。第二，观察和测量不消耗环境步数，只有运动才会消耗，因此程序可以先完成所有测量，再连续执行动作。第三，当一个回合失败时，总能定位到出错的那一行。</p>
     </div>
 
