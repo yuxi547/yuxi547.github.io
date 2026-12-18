@@ -381,9 +381,13 @@ body[data-page=home] .box-stage h1{font-size:clamp(40px,4.7vw,72px)}
  .box-article-photo img{object-position:center 75%}
 }
 @media(max-width:600px){
- .box-article-hero{display:flex;flex-direction:column;padding-bottom:0;min-height:0}
- .box-article-hero .hero-bottom{max-width:100%}
- .box-article-photo{position:relative;inset:auto;order:3;width:auto;margin:12px -6.82% 0}
+ /* Use one full-width grid area for both the image and its crop on iOS.
+    Only the copy has gutters. The artwork is a transparent 3:4 portrait. */
+ .box-article-hero{display:grid;grid-template-columns:100%;padding:32px 0 0;min-height:0}
+ .box-article-hero h1{margin:0 6%}
+ .box-article-hero .hero-bottom{max-width:none;margin:24px 6% 0}
+ .box-article-photo{position:relative;inset:auto;order:3;width:100%;height:0;aspect-ratio:auto;padding-top:82%;margin-top:12px}
+ .box-article-photo img{position:absolute;right:0;bottom:-12%;width:100%;height:auto}
 }
 
 .box-image-space img{filter:none}
@@ -645,8 +649,13 @@ html[lang=en] .box-release-article h3{font-family:Poppins,Noto,sans-serif;font-w
 }
 @media(max-width:600px){
  html[lang=en] .box-article-hero h1.product-heading{font-size:clamp(1.75rem,5.7vw,2.5rem)}
- html[lang=en] .box-article-hero h1.product-heading>.en{margin-bottom:20px}
+ html[lang=en] .box-article-hero h1.product-heading>.en{margin-bottom:14px}
  html[lang=en] .box-article-hero h1.product-heading>.title-phrase{font-size:clamp(1.125rem,4.8vw,1.75rem)}
+ /* Allow for the second line of the English headline with phone toolbars visible. */
+ html[lang=en] .box-article-hero{padding-top:24px}
+ html[lang=en] .box-article-hero .hero-bottom{margin-top:16px}
+ html[lang=en] .box-article-hero .hero-bottom .text-link{margin-top:16px}
+ html[lang=en] .box-article-photo{margin-top:6px}
 }
 @media(max-width:600px){
  html[lang=en] .subhero:is(.contact-hero,.careers-hero,.news-heading) h1{font-size:clamp(1.5rem,6.2vw,2rem)}
