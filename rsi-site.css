@@ -113,3 +113,28 @@ body[data-page=rsi] .rsi-article .lb td::before {font-size:var(--rsi-meta); line
  body[data-page=rsi] .rsi-article {--rsi-title:26px; --rsi-section:22px; --rsi-subheading:18px; --rsi-lead:17px}
  body[data-page=rsi] .rsi-article h3 {margin-top:36px; padding-top:20px}
 }
+
+/* Give each score its own column. Describe the striped bar outside the axis. */
+.rsi-article .rounds {
+ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px 4px;
+ max-width:520px; margin-inline:auto; overflow:visible; justify-items:center;
+}
+.rsi-article .rounds > div {display:contents}
+.rsi-article .rounds .round-bar {grid-row:1;align-self:end;min-width:0;max-width:100%}
+.rsi-article .rounds > div > span {grid-row:2;min-height:0;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:360px) {
+ html[lang^=zh] .rsi-article .rounds > div > span {word-spacing:-.17em}
+}
+.rsi-article .rounds .short-label {display:none}
+.rsi-article .round-note {display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;color:var(--mute);font-size:var(--rsi-meta);line-height:1.6}
+.rsi-article .rounds .no u,.rsi-article .round-note::before {background:repeating-linear-gradient(135deg,#c4c7cc 0 4px,transparent 4px 8px)}
+.rsi-article .round-note::before {content:"";width:16px;height:16px;border-radius:3px}
+@media(max-width:540px),(min-width:901px) and (max-width:1110px) {
+ .rsi-article .rounds > div > span {letter-spacing:0;text-transform:none}
+ .rsi-article .rounds .long-label {display:none}
+ .rsi-article .rounds .short-label {display:inline}
+}
+@media(max-width:900px) {
+ .rsi-article .lb tr {column-gap:12px}
+ .rsi-article .lb td:first-child {overflow-wrap:anywhere;padding-right:5em}
+}
